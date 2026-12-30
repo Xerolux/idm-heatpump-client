@@ -9,8 +9,10 @@ on:
       - "src/main/assets/tray.png"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
-  release:
-    types: [published]
+  # workflow_run uses the default branch, as required by the Pages environment.
+  workflow_run:
+    workflows: ["Stable downloads published"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -21,7 +23,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.event_name != 'release' || (!github.event.release.prerelease && !github.event.release.draft)
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
