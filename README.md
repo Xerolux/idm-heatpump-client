@@ -18,6 +18,12 @@ Live-Werte lesen, Heizzyklen vergleichen und Störungen eingrenzen. Direkt am Re
 
 </div>
 
+## Neu in 0.6.0
+
+Warum kühlt ein Heizkreis gerade nicht, obwohl „Manuell kühlen“ gewählt ist? Die Übersicht zeigt für jeden verfügbaren Heizkreis das gewählte Programm neben dem tatsächlichen Betrieb und den Vorlauftemperaturen.
+
+Mit der optionalen Web-PIN liefert Navigator 2.0 weitere Sollwerte, Quellen- und Solartemperaturen sowie Pumpenausgänge. Der Client wertet Smart Grid und EVU-Sperre getrennt aus und blendet den COP im Stillstand aus. [Details und Einrichtung](docs/USER-GUIDE.md#was-ist-neu-in-060)
+
 ## In drei Schritten zum ersten Messwert
 
 1. **Installieren.** Wähle auf der [Downloadseite](https://xerolux.github.io/idm-heatpump-client/#downloads) das Windows-Setup (x64) oder unter Linux das AppImage bzw. DEB (x64).
@@ -56,6 +62,8 @@ Dieses Repository enthält die Downloads, die Dokumentation und den signierten U
 ## English
 
 **Monitor your iDM Navigator heat pump from a Windows or Linux desktop.** [Download the client](https://xerolux.github.io/idm-heatpump-client/en/#downloads) and select **Demo (Simulator)** to explore it without hardware. For live readings, enable Modbus TCP on the controller and create a profile with its local IP address. The defaults are port **502** and unit ID **1**.
+
+Version 0.6.0 adds heating circuit programs and actual operating states, optional Navigator 2.0 web readings, independent utility lock status and improved power meter selection. [Setup and details](docs/USER-GUIDE.md#what-changed-in-060)
 
 Compare compressor cycles and temperatures, look up fault codes and inspect register values. Navigator 10 also supports read-only controller history and offline SD card analysis. Available readings depend on the controller and system. See the [English guide](docs/USER-GUIDE.md#english) for licensing, exports, backups and updates.
 

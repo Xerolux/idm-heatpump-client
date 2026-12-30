@@ -17,14 +17,14 @@ export const copy = {
       ["Ultra", "Pro plus zusätzliche lizenzierte Anlagenplätze. Der Client verbindet sich jeweils mit der ausgewählten Anlage."],
     ],
     features: [
-      ["Live-Dashboard", "Temperaturen, Wärmeleistung, Stromaufnahme und COP auf einen Blick. Das Hydraulikschema und der Anlagenstatus geben den Werten Kontext."],
+      ["Live-Dashboard", "Vergleiche Heizprogramm, tatsächlichen Betrieb und Vorlauf-Sollwert je Heizkreis. Sieh Wärmeleistung, COP, Smart Grid und EVU-Sperre auf einen Blick."],
       ["Diagramme und Zeitstrahl", "Wähle Messreihen und Zeitfenster pro Anlage. Vergleiche Werte nach Einheit und prüfe Minimum, Maximum, Durchschnitt und einzelne Zeitstempel."],
       ["Berichte und Diagnose", "Suche nach Störcodes, prüfe Modbus-Register und dokumentiere Werte mit CSV-Exporten oder A4-Berichten, sofern freigeschaltet. Halte relevante Reglerwerte vor Änderungen fest und sichere Client-Einstellungen und Anlagenprofile separat."],
     ],
     managerAlt: "Verbindungsmanager mit Simulator und zwei Beispielprofilen",
     managerCaption: "Gespeicherte Anlagenprofile und Simulator im Verbindungsmanager.",
     setupHeading: "Verbinden oder direkt ausprobieren",
-    setupIntro: "Unterstützt iDM Navigator 2.0, Pro und 10. Verfügbare Messwerte hängen vom Regler und der Anlage ab.",
+    setupIntro: "Unterstützt iDM Navigator 2.0, Pro und 10. Die optionale Web-PIN ergänzt beim Navigator 2.0 Messwerte und Sollwerte. Der Umfang hängt von der Anlage ab.",
     setupSteps: [
       ["Installieren.", "Wähle das Paket für dein Betriebssystem."],
       ["Demo starten.", "Teste die App mit simulierten Daten."],
@@ -62,14 +62,14 @@ export const copy = {
       ["Ultra", "Pro plus additional licensed heat-pump slots. The client connects to the selected heat pump."],
     ],
     features: [
-      ["Live dashboard", "See temperatures, heat output, electrical input and COP at a glance. The hydraulic diagram and system status put readings in context."],
+      ["Live dashboard", "Compare each circuit’s program, actual operation and flow target. See heat output, COP, Smart Grid and utility lock status at a glance."],
       ["Charts and timeline", "Choose series and a time range per installation. Group readings by unit and check minimum, maximum, average and individual timestamps."],
       ["Reports and diagnostics", "Look up fault codes, inspect Modbus registers and document readings with CSV exports or A4 reports when licensed. Record relevant controller settings before changes and back up client preferences and connection profiles separately."],
     ],
     managerAlt: "Connection manager showing the simulator and two example profiles",
     managerCaption: "Saved installations and the simulator in the connection manager.",
     setupHeading: "Connect or try the simulator",
-    setupIntro: "Supports iDM Navigator 2.0, Pro and 10. Available readings depend on the controller and installation.",
+    setupIntro: "Supports iDM Navigator 2.0, Pro and 10. The optional web PIN adds readings and targets on Navigator 2.0. Available data depends on your installation.",
     setupSteps: [
       ["Install.", "Choose the package for your operating system."],
       ["Try the demo.", "Explore the app with simulated readings."],

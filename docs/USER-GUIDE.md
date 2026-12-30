@@ -29,6 +29,14 @@ Ab v0.4.0 stehen die Live-Übersicht für eine Anlage und eine einmalige Diagram
 3. Speichere für jede Anlage ein eigenes Profil. Wähle die gewünschte Anlage beim Programmstart oder später unter **Verbindungen**. Der Client verbindet sich jeweils mit der ausgewählten Anlage.
 4. Bei einem Verbindungsfehler bleibst du beim ersten Start im Verbindungsmanager. Prüfe die angezeigte Meldung und bei Bedarf das **Protokoll**.
 
+## Was ist neu in 0.6.0?
+
+**Heizkreise.** Vergleiche das gewählte Programm mit dem tatsächlichen Betrieb und dem Vorlauf-Sollwert. Steht ein Heizkreis auf „Manuell kühlen“, kann er trotzdem gerade inaktiv sein. Ein Strich bedeutet, dass der Regler keinen verwertbaren Wert liefert.
+
+**Navigator 2.0.** Bei Bedarf im Verbindungsprofil die lokale Web-PIN eintragen und neu verbinden. Die App liest etwa alle 30 Sekunden zusätzliche Werte ab. Die Zapftemperatur, die Ein- und Ausschaltschwellen der Warmwasserladung und der Boost-Sollwert sind unterschiedliche Einstellungen. Die Quellenfühler B43 und B36 werden nach ihrer Beschriftung zugeordnet. M15 und M16 zeigen die digitalen Pumpenausgänge. Welche Werte erscheinen, hängt von der Anlage ab. Die Webansicht ist schreibgeschützt. Falls ein bekannter Navigator 2.0 fälschlich als Navigator 10 erscheint, aktiviere die Korrektur im Profil und verbinde dich erneut. Die PIN bleibt im lokalen Profil. Schütze Sicherungen dieses Profils.
+
+**Leistung und Sperre.** Für die Wärmeleistung zählt der erste positive Wert aus 4126, 1790 und 1072. Ohne positive Wärmeleistung oder unter 50 W elektrischer Aufnahme bleibt der COP leer. Bei Navigator 1.x prüft die App den Zähler 4122 auch ohne PV. Eine fehlende Smart-Grid-Ampel ist keine Aussage über die EVU-Sperre. Diese kommt separat aus Register 1098.
+
 ## Messwerte und Diagnose
 
 - **Übersicht** zeigt die verfügbaren Messwerte und den Anlagenstatus. Das Schema ist eine vereinfachte Darstellung. Ein Strich steht für einen fehlenden Messwert.
@@ -87,6 +95,14 @@ Starting with v0.4.0, Free includes the live overview for one heat pump and a on
 The **Connection manager** opens at startup. Choose **Demo (simulator)** to try the app without hardware. The dashboard opens after the first successful poll. Use **EN** to switch the interface language.
 
 For a real installation, enable Modbus TCP on the Navigator and enter its IP address under **New profile**. Verify the port and slave ID on the controller. The client defaults to port **502**, slave ID **1**, and a polling interval of **1,000 ms**. Save a separate profile for each installation. Open **Connections** to switch to a different installation. If the first connection fails, check the displayed error and expand **Log** for details.
+
+### What changed in 0.6.0?
+
+**Heating circuits.** Compare the selected program with actual heating or cooling and the flow target. A manual cooling program can be idle. A dash indicates a missing reading.
+
+**Navigator 2.0.** Enter the optional local web PIN in the connection profile and reconnect. Read-only data refreshes about every 30 seconds. The tapping target, charging thresholds and boost target are separate values. Source temperatures use labelled B43 and B36 inputs. M15 and M16 show digital pump outputs. Available readings depend on the installation. If a known Navigator 2.0 appears as Navigator 10, enable the correction in its profile and reconnect. The PIN stays in the local profile, so protect profile backups.
+
+**Power and utility lock.** The client uses the first positive thermal output from 4126, 1790 and 1072. COP stays blank without positive heat output or below 50 W electrical input. Navigator 1.x meter discovery also works without PV. The utility lock comes from register 1098 independently of the Smart Grid indicator.
 
 ### Readings and diagnostics
 

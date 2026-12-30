@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.6.0
+
+### Deutsch
+
+- Heizkreise A bis G zeigen Programm, tatsächlichen Heiz- oder Kühlbetrieb und Vorlauf mit Sollwert. Smart Grid und EVU-Sperre werden getrennt angezeigt. Der Wert 255 am Smart-Grid-Register 90 bleibt leer.
+- Navigator 2.0 ergänzt mit der optionalen Web-PIN die Sollwerte für Warmwasser, Heizkreis A, Quelle, Solar und Pumpenausgänge. Je nach Ausstattung stehen unterschiedliche Werte zur Verfügung. Bei falscher Erkennung als Navigator 10 lässt sich das Verbindungsprofil korrigieren.
+- Die Wärmeleistung berücksichtigt alternative Zähler. Der COP entfällt bei Stillstand oder zu geringer elektrischer Leistung. Navigator 1.x kann den Stromzähler auch ohne PV über FC03 oder FC04 lesen.
+- Vorübergehende Modbus-Fehler blenden Register nicht dauerhaft aus. Der Anlagenwechsel verwirft verspätete Verlaufsantworten. Die SD-Auswertung überspringt ungültige Kalendertage.
+- Windows x64 und Linux x64. macOS pausiert bis zur Signierung und Notarisierung.
+
+### English
+
+- Compare selected programs, actual heating or cooling and flow temperatures with their targets across circuits A–G. Smart Grid and utility lock are separate. A missing Smart Grid reading is no longer treated as an invalid state.
+- Optional read-only Navigator 2.0 web data adds DHW and circuit A targets, source and solar readings and pump outputs. The connection profile can correct a false Navigator 10 detection.
+- Improved power meter selection, idle COP handling and Navigator 1.x meter discovery without PV. Temporary Modbus errors no longer retire registers. History requests stay with the original profile and invalid SD card dates are skipped.
+- Windows x64 and Linux x64. macOS distribution remains paused.
+
+## 0.5.0
+
+- New view **History** reads the Navigator 10's own graph and statistic data live over the controller's local web WebSocket (port 61220), strictly read-only: pick one of the vendor windows (40 minutes up to a maximum of about 11.6 days — the controller caps depth at one million seconds) and a saved graph template, choose up to eight channels from the graph catalog and see their course in a diagram, with step and binary channels drawn as staircases. The controller serves only the channels of the chosen saved graph and decimates to roughly 100–120 points per channel — an excerpt, not the 16-second SD-card raw log. Daily, weekly, monthly and yearly statistics (heat-pump and bivalence runtime, energy-management counters, heat quantities) appear as tables; the controller's refusal notes are shown verbatim. The controller's web PIN is entered in the connection profile and stored only locally.
+
+- New view **SD card** evaluates the Navigator 10's own raw log (`log/raw/<controller>/<YYMMDD>.mal`) offline and read-only: pick the folder, the client decodes every day file in a background worker, lists blocks and records per day, notes a controller clock that runs backwards, and shows record count and value range per channel. Select a day and up to six channels for a course diagram, save one day as CSV, or write one CSV per day into a folder of your choice. Channel names can be loaded from the controller's `channels.json`. The timestamps follow the controller clock. The format was reverse-engineered from one card and is not documented by iDM.
+
+## 0.4.2
+
+- Verify the automated publication of signed desktop installers and updates to the public distribution repository.
+
 ## 0.4.1
 
 - Live charts now redraw once per measurement batch. Paused charts keep their view as new samples arrive, and long histories retain their full resolution.
