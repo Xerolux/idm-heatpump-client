@@ -1,7 +1,7 @@
 export const copy = {
   de: {
     title: "IDM Heatpump Client – iDM Wärmepumpe per Modbus überwachen",
-    description: "Kostenlose Desktop-App für iDM Navigator. Live-Messwerte per Modbus TCP, konfigurierbare Diagramme, Störcode-Suche und A4-Berichte. Für Windows, Linux und macOS.",
+    description: "Kostenlose Desktop-App für iDM Navigator. Live-Messwerte per Modbus TCP, konfigurierbare Diagramme, Störcode-Suche und A4-Berichte.",
     skip: "Zum Inhalt", nav: "Hauptnavigation", featuresLabel: "Funktionen", guide: "Handbuch",
     product: "IDM Heatpump Client von Xerolux", heading: "Deine Wärmepumpe.", highlight: "Im Blick.",
     intro: "Für Anlagenbetreiber, Heizungsbauer, Installateure und Servicetechniker, die iDM-Wärmepumpen optimieren, Störungen eingrenzen oder den Anlagenzustand dokumentieren. Lies Live-Werte im lokalen Netz aus und vergleiche Messreihen vor und nach einer Anpassung.",
@@ -46,7 +46,7 @@ export const copy = {
   },
   en: {
     title: "IDM Heatpump Client – Monitor iDM heat pumps over Modbus",
-    description: "Free desktop client for iDM Navigator. Local Modbus TCP readings, customizable charts, fault code lookup and A4 reports. For Windows, Linux and macOS.",
+    description: "Free desktop client for iDM Navigator. Local Modbus TCP readings, customizable charts, fault code lookup and A4 reports.",
     skip: "Skip to content", nav: "Main navigation", featuresLabel: "Features", guide: "User guide",
     product: "IDM Heatpump Client by Xerolux", heading: "Your heat pump.", highlight: "In view.",
     intro: "For heat pump owners, heating contractors, installers and service technicians who optimize iDM systems, troubleshoot faults or document system conditions. Read live values on the local network and compare readings before and after an adjustment.",

@@ -1,5 +1,9 @@
 # IDM Heatpump Client · Benutzerhandbuch
 
+> **macOS** · Downloads für Versionen bis einschließlich 0.5.1-rc.1 wurden wegen fehlender Apple-Signierung und Notarisierung zurückgezogen. Windows und Linux bleiben verfügbar.
+>
+> macOS downloads through 0.5.1-rc.1 have been withdrawn pending Apple signing and notarization. Windows and Linux remain available.
+
 [English](#english) · [README](../README.md) · [Änderungsprotokoll](../CHANGELOG.md)
 
 Diese Anleitung beschreibt den aktuellen Entwicklungsstand. Für veröffentlichte Installer siehe [Releases](https://github.com/Xerolux/idm-heatpump-client/releases).

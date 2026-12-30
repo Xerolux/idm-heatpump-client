@@ -30,11 +30,12 @@ if (!/^v\d+\.\d+\.\d+$/u.test(release.tag_name) || release.draft || release.prer
 const releaseUrl = `${repo}/releases/tag/${release.tag_name}`;
 const downloadPrefix = `${repo}/releases/download/${release.tag_name}/`;
 const [major, minor] = release.tag_name.slice(1).split(".").map(Number);
+const hasMac = release.assets.some(asset => asset.state === "uploaded" && asset.name.endsWith(".dmg"));
 const platforms = [
   { label: "Windows", files: [["EXE", ".exe"]] },
   { label: "Linux", files: [["AppImage", ".AppImage"], ["DEB", ".deb"]] },
   { label: "macOS", files: [["DMG", ".dmg"]] },
-].map((platform) => ({
+].filter(platform => platform.label !== "macOS" || hasMac).map((platform) => ({
   ...platform,
   files: platform.files.map(([label, extension]) => {
     const matches = release.assets.filter(({ name, state, browser_download_url: url }) =>
@@ -59,6 +60,10 @@ for (const [lang, content] of Object.entries(copy)) {
   const canonical = en ? base + "en/" : base;
   const values = {
     ...Object.fromEntries(Object.entries(content).filter(([, value]) => typeof value === "string").map(([key, value]) => [key, escape(value)])),
+    platformList: platforms.map(platform => platform.label).join(" · "),
+    macNotice: hasMac ? "" : en
+      ? "macOS downloads are paused until signing and notarization are complete."
+      : "Downloads für macOS pausieren, bis Signierung und Notarisierung abgeschlossen sind.",
     base, canonical, repo, lang, releaseUrl, stylesheetName,
     verification: en ? "" : '<meta name="google-site-verification" content="c0rgvwkppgFoG6F6z1_UvahSU70ABaVIGEkseiPD64s">',
     prefix: en ? "../" : "./",
@@ -90,7 +95,7 @@ for (const [lang, content] of Object.entries(copy)) {
       url: canonical,
       inLanguage: lang,
       applicationCategory: "UtilitiesApplication",
-      operatingSystem: "Windows x64, Linux x64, macOS Apple Silicon",
+      operatingSystem: hasMac ? "Windows x64, Linux x64, macOS Apple Silicon" : "Windows x64, Linux x64",
       softwareVersion: release.tag_name.slice(1),
       screenshot: base + "assets/dashboard-demo.png",
       installUrl: releaseUrl,
